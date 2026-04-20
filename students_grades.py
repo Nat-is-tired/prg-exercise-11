@@ -4,6 +4,7 @@ from sorting import selection_sort
 class StudentsGrades:
     def __init__(self, scores):
         self.scores = scores
+        self._sorted_scores = None
 
     def get_by_index(self, index):
         return self.scores[index]
@@ -26,6 +27,8 @@ class StudentsGrades:
         else:
             print("F")
         return self.scores[index]
+
+    # def find(score):
 
     def find(self, searched_score):
         if searched_score in self.scores:
@@ -63,4 +66,6 @@ class StudentsGrades:
 # print(results.get_sorted())   # [38, 42, 50, 58, 67, 73, 85, 91, 100]
 # print(results.scores)         # [85, 42, 91, 67, 50, 73, 100, 38, 58]  ← beze změny
 
-
+print(results.find_sorted(91))   # sorting…  → index 7
+print(results.find_sorted(50))   # → index 2 (už neřadí)
+print(results.find_sorted(77))   # → None  (77 tam není)
